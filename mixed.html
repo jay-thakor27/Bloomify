@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mixed Flowers - Bloomify</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Hidden checkbox -->
+    <input type="checkbox" id="orderToggle" class="popup-toggle">
+
+    <header class="head">
+        <h1>
+            <a href="index.html" style="color:black;text-transform:uppercase;">💮 Bloomify 💮</a>
+        </h1>
+        <p style="color:#abfd00;">Fresh flowers delivered daily 🌸</p>
+    </header>
+
+    <div class="nav">
+        <nav>
+            <a href="membership.html">Be a Member</a>
+            <a href="single.html">Single Order</a>
+            <a href="help.html">Customer Care</a>
+        </nav>
+    </div>
+
+    <div class="menu">
+        <aside>
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="rose.html">Rose</a></li>
+                <li><a href="marigold.html">Marigold</a></li>
+                <li><a href="mixed.html" style="font-weight:bold;color:#d6336c;">Mixed</a></li>
+                <li><a href="lotus.html">Lotus</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <main class="content">
+        <h2 style="color:#d6336c;margin-bottom:1rem;">🌼 Mixed Flower Collection 🌼</h2>
+
+        <section class="product-grid">
+
+            <div class="product">
+                <h3>Rose + Marigold</h3>
+                <p>₹180 / kg</p>
+                <label for="orderToggle" class="buy-btn">Buy Now</label>
+            </div>
+
+            <div class="product">
+                <h3>Jasmine + Rose</h3>
+                <p>₹220 / kg</p>
+                <label for="orderToggle" class="buy-btn">Buy Now</label>
+            </div>
+
+            <div class="product">
+                <h3>Yellow & Orange Marigold</h3>
+                <p>₹120 / kg</p>
+                <label for="orderToggle" class="buy-btn">Buy Now</label>
+            </div>
+
+            <div class="product">
+                <h3>Temple Flower Mix</h3>
+                <p>₹150 / kg</p>
+                <label for="orderToggle" class="buy-btn">Buy Now</label>
+            </div>
+
+            <div class="product">
+                <h3>Premium Puja Mix</h3>
+                <p>₹260 / kg</p>
+                <label for="orderToggle" class="buy-btn">Buy Now</label>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Order Popup -->
+    <div class="order-popup">
+        <label for="orderToggle" class="popup-overlay"></label>
+        <div class="order-box">
+            <label for="orderToggle" class="close-btn">&times;</label>
+            <div class="flower-animation">🌸</div>
+            <h2>Order Mixed Flowers</h2>
+
+            <form>
+                <label>Your Name</label>
+                <input type="text" placeholder="Enter your name" required>
+
+                <label>Phone Number</label>
+                <input type="tel" placeholder="Enter phone number" required>
+
+                <label>Quantity</label>
+                <input type="number" min="1" placeholder="Enter quantity" required>
+
+                <div class="popup-buttons">
+                    <button class="submit-btn" type="submit">Place Order</button>
+                    <label for="orderToggle" class="cancel-btn">Cancel</label>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <section class="benefits-section" style="display: block;">
+        <h2>Why Choose Bloomify Membership?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🚚</div>
+                <h3>Free Delivery</h3>
+                <p>Never worry about delivery charges</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🌟</div>
+                <h3>Premium Quality</h3>
+                <p>Freshest flowers, handpicked daily</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">⏰</div>
+                <h3>Flexible Schedule</h3>
+                <p>Pause, skip, or modify anytime</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Save up to 10% on all orders</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Bloomify | <a href="mailto:bloomify.help@gmail.com">Contact Us</a></p>
+    </footer>
+
+</body>
+</html>

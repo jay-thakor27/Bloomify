@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomify - Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff8f8;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f4a0a0, #ff85b3);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .nav {
+            background: #ffccd5;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav a {
+            color: #333;
+            text-decoration: none;
+            padding: 8px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .nav a:hover {
+            background: #ff99b3;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .auth-container {
+            max-width: 450px;
+            margin: 3rem auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.3);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .flower-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .auth-header h2 {
+            color: #d6336c;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff66b2;
+            box-shadow: 0 0 10px rgba(255, 102, 178, 0.3);
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 13px;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .success-message {
+            color: #22bb33;
+            font-size: 13px;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff85b3, #ff4f81);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #ff4f81, #ff85b3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 79, 129, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .switch-form {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+        }
+
+        .switch-form a {
+            color: #d6336c;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .switch-form a:hover {
+            text-decoration: underline;
+        }
+
+        .profile-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #ffccd5;
+        }
+
+        .profile-pic-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff85b3, #ff4f81);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .profile-info h2 {
+            color: #d6336c;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info p {
+            color: #666;
+            margin: 0.25rem 0;
+        }
+
+        .logout-btn {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .logout-btn:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+        }
+
+        .orders-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .orders-section h3 {
+            color: #d6336c;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .order-card {
+            background: #fff8f8;
+            border-left: 4px solid #ff85b3;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .order-card:hover {
+            box-shadow: 0 4px 12px rgba(255, 133, 179, 0.3);
+            transform: translateX(5px);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .order-id {
+            font-weight: bold;
+            color: #d6336c;
+        }
+
+        .order-status {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-confirmed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .order-details {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .order-details strong {
+            color: #333;
+        }
+
+        .no-orders {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+        }
+
+        .no-orders-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .add-order-btn {
+            background: linear-gradient(135deg, #ff85b3, #ff4f81);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .add-order-btn:hover {
+            background: linear-gradient(135deg, #ff4f81, #ff85b3);
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .storage-status {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 13px;
+            text-align: center;
+            color: #856404;
+        }
+
+        footer {
+            background: #f4a0a0;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            color: #333;
+        }
+
+        footer a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            color: #d6336c;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .auth-container {
+                margin: 2rem auto;
+                padding: 1.5rem;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>💮 Bloomify 💮</h1>
+        <p>Fresh flowers delivered daily 🌸</p>
+    </div>
+
+    <div class="nav">
+        <a href="#" onclick="showHome()">Home</a>
+        <a href="#" onclick="showAuth()">Account</a>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="auth-container hidden">
+        <div class="auth-header">
+            <div class="flower-icon">🌸</div>
+            <h2>Welcome Back!</h2>
+            <p>Login to your Bloomify account</p>
+        </div>
+        <div id="loginStorageStatus" class="storage-status hidden"></div>
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" required>
+                <div class="error-message" id="loginEmailError"></div>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" required>
+                <div class="error-message" id="loginPasswordError"></div>
+            </div>
+            <div class="error-message" id="loginError"></div>
+            <button type="submit" class="submit-btn">Login</button>
+        </form>
+        <div class="switch-form">
+            Don't have an account? <a onclick="showSignup()">Sign up here</a>
+        </div>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" class="auth-container hidden">
+        <div class="auth-header">
+            <div class="flower-icon">🌺</div>
+            <h2>Create Account</h2>
+            <p>Join the Bloomify family today</p>
+        </div>
+        <div id="signupStorageStatus" class="storage-status hidden"></div>
+        <form onsubmit="handleSignup(event)">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="signupName" required>
+                <div class="error-message" id="signupNameError"></div>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="signupEmail" required>
+                <div class="error-message" id="signupEmailError"></div>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="signupPhone" required>
+                <div class="error-message" id="signupPhoneError"></div>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="signupPassword" required minlength="6">
+                <div class="error-message" id="signupPasswordError"></div>
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="signupConfirmPassword" required>
+                <div class="error-message" id="signupConfirmError"></div>
+            </div>
+            <div class="error-message" id="signupError"></div>
+            <div class="success-message" id="signupSuccess"></div>
+            <button type="submit" class="submit-btn">Sign Up</button>
+        </form>
+        <div class="switch-form">
+            Already have an account? <a onclick="showLogin()">Login here</a>
+        </div>
+    </div>
+
+    <!-- Profile Section -->
+    <div id="profileSection" class="container hidden">
+        <div class="profile-section">
+            <div class="profile-header">
+                <div class="profile-pic-large">👤</div>
+                <div class="profile-info">
+                    <h2 id="profileName">User Name</h2>
+                    <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                    <p><strong>Phone:</strong> <span id="profilePhone"></span></p>
+                    <p><strong>Member Since:</strong> <span id="profileDate"></span></p>
+                    <button class="logout-btn" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="orders-section">
+            <h3>📦 My Orders</h3>
+            <div id="ordersList"></div>
+            <button class="add-order-btn" onclick="createSampleOrder()">+ Add Sample Order (Test)</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Bloomify | <a href="mailto:bloomify.help@gmail.com">Contact Us</a></p>
+    </footer>
+
+    <script>
+        let currentUser = null;
+        let storageAvailable = false;
+
+        // Check if storage is available
+        async function checkStorage() {
+            try {
+                if (typeof window.storage !== 'undefined') {
+                    await window.storage.set('test_key', 'test_value');
+                    await window.storage.delete('test_key');
+                    storageAvailable = true;
+                    console.log('✅ Storage is available');
+                    return true;
+                }
+            } catch (error) {
+                console.error('❌ Storage check failed:', error);
+            }
+            storageAvailable = false;
+            showStorageWarning();
+            return false;
+        }
+
+        function showStorageWarning() {
+            const warningMsg = '⚠️ Using temporary storage - data will be lost on page refresh';
+            const loginStatus = document.getElementById('loginStorageStatus');
+            const signupStatus = document.getElementById('signupStorageStatus');
+            if (loginStatus) {
+                loginStatus.textContent = warningMsg;
+                loginStatus.classList.remove('hidden');
+            }
+            if (signupStatus) {
+                signupStatus.textContent = warningMsg;
+                signupStatus.classList.remove('hidden');
+            }
+        }
+
+        // In-memory storage fallback
+        const memoryStorage = {
+            data: {},
+            get: function(key) {
+                return this.data[key] ? { key, value: this.data[key] } : null;
+            },
+            set: function(key, value) {
+                this.data[key] = value;
+                return { key, value };
+            },
+            delete: function(key) {
+                delete this.data[key];
+                return { key, deleted: true };
+            }
+        };
+
+        // Storage wrapper
+        async function storageGet(key) {
+            if (storageAvailable) {
+                try {
+                    return await window.storage.get(key);
+                } catch (error) {
+                    console.log('Using memory storage for get:', key);
+                    return memoryStorage.get(key);
+                }
+            }
+            return memoryStorage.get(key);
+        }
+
+        async function storageSet(key, value) {
+            if (storageAvailable) {
+                try {
+                    return await window.storage.set(key, value);
+                } catch (error) {
+                    console.log('Using memory storage for set:', key);
+                    return memoryStorage.set(key, value);
+                }
+            }
+            return memoryStorage.set(key, value);
+        }
+
+        async function storageDelete(key) {
+            if (storageAvailable) {
+                try {
+                    return await window.storage.delete(key);
+                } catch (error) {
+                    console.log('Using memory storage for delete:', key);
+                    return memoryStorage.delete(key);
+                }
+            }
+            return memoryStorage.delete(key);
+        }
+
+        // Initialize app
+        async function init() {
+            await checkStorage();
+            
+            try {
+                const sessionData = await storageGet('bloomify_session');
+                if (sessionData) {
+                    const session = JSON.parse(sessionData.value);
+                    if (session.email) {
+                        await loadUser(session.email);
+                        showProfile();
+                        return;
+                    }
+                }
+            } catch (error) {
+                console.log('No active session');
+            }
+            
+            showLogin();
+        }
+
+        // Load user data
+        async function loadUser(email) {
+            try {
+                const userData = await storageGet(`user_${email}`);
+                if (userData) {
+                    currentUser = JSON.parse(userData.value);
+                    console.log('User loaded:', currentUser.name);
+                }
+            } catch (error) {
+                console.error('Error loading user:', error);
+            }
+        }
+
+        // Handle Signup
+        async function handleSignup(event) {
+            event.preventDefault();
+            clearErrors();
+
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+            console.log('📝 Signup attempt for:', email);
+
+            // Validation
+            if (!name || name.length < 2) {
+                showError('signupNameError', 'Please enter a valid name (at least 2 characters)');
+                return;
+            }
+
+            if (!email || !email.includes('@') || !email.includes('.')) {
+                showError('signupEmailError', 'Please enter a valid email address');
+                return;
+            }
+
+            if (!phone || phone.length < 10) {
+                showError('signupPhoneError', 'Please enter a valid phone number (at least 10 digits)');
+                return;
+            }
+
+            if (!password || password.length < 6) {
+                showError('signupPasswordError', 'Password must be at least 6 characters');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showError('signupConfirmError', 'Passwords do not match');
+                return;
+            }
+
+            const submitBtn = event.target.querySelector('.submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating Account...';
+
+            try {
+                // Check if user exists
+                const existingUser = await storageGet(`user_${email}`);
+                if (existingUser) {
+                    showError('signupEmailError', 'Email already registered. Please login.');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Sign Up';
+                    return;
+                }
+
+                // Create user
+                const user = {
+                    name,
+                    email,
+                    phone,
+                    password,
+                    createdAt: new Date().toISOString()
+                };
+
+                console.log('💾 Saving user to storage...');
+                const result = await storageSet(`user_${email}`, JSON.stringify(user));
+                
+                if (result) {
+                    console.log('✅ Account created successfully!');
+                    const successEl = document.getElementById('signupSuccess');
+                    successEl.textContent = '✅ Account created successfully! Redirecting to login...';
+                    successEl.style.display = 'block';
+
+                    setTimeout(() => {
+                        document.getElementById('signupForm').reset();
+                        document.getElementById('loginEmail').value = email;
+                        showLogin();
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Sign Up';
+                    }, 2000);
+                } else {
+                    throw new Error('Storage operation returned null');
+                }
+
+            } catch (error) {
+                console.error('❌ Signup error:', error);
+                showError('signupError', 'Error creating account: ' + error.message);
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Sign Up';
+            }
+        }
+
+        // Handle Login
+        async function handleLogin(event) {
+            event.preventDefault();
+            clearErrors();
+
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+
+            console.log('🔐 Login attempt for:', email);
+
+            try {
+                const userData = await storageGet(`user_${email}`);
+                
+                if (!userData) {
+                    showError('loginError', 'Invalid email or password');
+                    return;
+                }
+
+                const user = JSON.parse(userData.value);
+
+                if (user.password !== password) {
+                    showError('loginError', 'Invalid email or password');
+                    return;
+                }
+
+                console.log('✅ Login successful!');
+                await storageSet('bloomify_session', JSON.stringify({ email }));
+                currentUser = user;
+
+                document.getElementById('loginForm').reset();
+                showProfile();
+
+            } catch (error) {
+                console.error('❌ Login error:', error);
+                showError('loginError', 'Invalid email or password');
+            }
+        }
+
+        // Handle Logout
+        async function handleLogout() {
+            try {
+                await storageDelete('bloomify_session');
+                currentUser = null;
+                console.log('👋 Logged out');
+                showLogin();
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+
+        // Load Orders
+        async function loadOrders() {
+            const ordersList = document.getElementById('ordersList');
+            
+            if (!currentUser) {
+                ordersList.innerHTML = '<div class="no-orders"><div class="no-orders-icon">📦</div><p>Please login to view orders</p></div>';
+                return;
+            }
+
+            try {
+                const ordersData = await storageGet(`orders_${currentUser.email}`);
+                
+                if (!ordersData) {
+                    ordersList.innerHTML = '<div class="no-orders"><div class="no-orders-icon">🌸</div><p>No orders yet. Start shopping!</p></div>';
+                    return;
+                }
+
+                const orders = JSON.parse(ordersData.value);
+                
+                if (orders.length === 0) {
+                    ordersList.innerHTML = '<div class="no-orders"><div class="no-orders-icon">🌸</div><p>No orders yet. Start shopping!</p></div>';
+                    return;
+                }
+
+                ordersList.innerHTML = orders.map(order => `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">Order #${order.id}</span>
+                            <span class="order-status status-${order.status}">${order.status.toUpperCase()}</span>
+                        </div>
+                        <div class="order-details">
+                            <p><strong>Flower:</strong> ${order.flower}</p>
+                            <p><strong>Quantity:</strong> ${order.quantity}</p>
+                            <p><strong>Total:</strong> ₹${order.total}</p>
+                            <p><strong>Delivery:</strong> ${order.deliveryTime}</p>
+                            <p><strong>Address:</strong> ${order.address}</p>
+                            <p><strong>Date:</strong> ${new Date(order.date).toLocaleDateString()}</p>
+                        </div>
+                    </div>
+                `).join('');
+
+            } catch (error) {
+                ordersList.innerHTML = '<div class="no-orders"><div class="no-orders-icon">🌸</div><p>No orders yet. Start shopping!</p></div>';
+            }
+        }
+
+        // Create Sample Order
+        async function createSampleOrder() {
+            if (!currentUser) {
+                alert('Please login first!');
+                return;
+            }
+
+            const sampleOrder = {
+                id: 'BLM' + Date.now(),
+                flower: 'Red Roses',
+                quantity: '2 kg',
+                total: 240,
+                deliveryTime: 'Morning (6 AM - 8 AM)',
+                address: 'Sample Address, Vadodara, Gujarat',
+                status: 'confirmed',
+                date: new Date().toISOString()
+            };
+
+            try {
+                let orders = [];
+                const ordersData = await storageGet(`orders_${currentUser.email}`);
+                if (ordersData) {
+                    orders = JSON.parse(ordersData.value);
+                }
+
+                orders.unshift(sampleOrder);
+                await storageSet(`orders_${currentUser.email}`, JSON.stringify(orders));
+                console.log('✅ Sample order created!');
+                loadOrders();
+            } catch (error) {
+                console.error('Error creating sample order:', error);
+                alert('Error creating order');
+            }
+        }
+
+        // Show/Hide sections
+        function showLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('profileSection').classList.add('hidden');
+            clearErrors();
+        }
+
+        function showSignup() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('signupForm').classList.remove('hidden');
+            document.getElementById('profileSection').classList.add('hidden');
+            clearErrors();
+        }
+
+        function showProfile() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('profileSection').classList.remove('hidden');
+
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('profilePhone').textContent = currentUser.phone;
+            document.getElementById('profileDate').textContent = new Date(currentUser.createdAt).toLocaleDateString();
+
+            loadOrders();
+        }
+
+        function showAuth() {
+            if (currentUser) {
+                showProfile();
+            } else {
+                showLogin();
+            }
+        }
+
+        function showHome() {
+            alert('Redirecting to home page...');
+        }
+
+        // Error handling
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = message;
+                element.style.display = 'block';
+            }
+        }
+
+        function clearErrors() {
+            const errors = document.querySelectorAll('.error-message, .success-message');
+            errors.forEach(error => {
+                error.textContent = '';
+                error.style.display = 'none';
+            });
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>

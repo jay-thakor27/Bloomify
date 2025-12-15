@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomify - Single Order</title>
+    <link rel="stylesheet" href="single.css">
+
+
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        Bloomify - Fresh Flowers
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="membership.html">Membership</a>
+        <a href="single.html">Single Order</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- PAGE TITLE -->
+    <h2>Single Flower Order</h2>
+
+    <!-- PRODUCT GRID -->
+    <div class="grid">
+
+        <!-- CARD 1 -->
+        <div class="card">
+            <img src="images/rose.jpg" alt="Rose">
+            <h3>Red Roses</h3>
+            <p class="price">₹120 / bunch</p>
+            <button class="buy-btn" onclick="openPopup('Red Roses')">Buy Now</button>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card">
+            <img src="images/marigold.jpg" alt="Marigold">
+            <h3>Marigold</h3>
+            <p class="price">₹80 / kg</p>
+            <button class="buy-btn" onclick="openPopup('Marigold')">Buy Now</button>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card">
+            <img src="images/jasmine.jpg" alt="Jasmine">
+            <h3>Jasmine</h3>
+            <p class="price">₹150 / kg</p>
+            <button class="buy-btn" onclick="openPopup('Jasmine')">Buy Now</button>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="card">
+            <img src="images/lotus.jpg" alt="Lotus">
+            <h3>Lotus</h3>
+            <p class="price">₹25 / piece</p>
+            <button class="buy-btn" onclick="openPopup('Lotus')">Buy Now</button>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="card">
+            <img src="images/lily.jpg" alt="Lily">
+            <h3>Lily</h3>
+            <p class="price">₹40 / piece</p>
+            <button class="buy-btn" onclick="openPopup('Lily')">Buy Now</button>
+        </div>
+
+    </div>
+    <div class="benefits-section">
+        <h2>Why Choose Bloomify Membership?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🚚</div>
+                <h3>Free Delivery</h3>
+                <p>Never worry about delivery charges</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🌟</div>
+                <h3>Premium Quality</h3>
+                <p>Freshest flowers, handpicked daily</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">⏰</div>
+                <h3>Flexible Schedule</h3>
+                <p>Pause, skip, or modify anytime</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Save up to 10% on all orders</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP -->
+    <div class="popup-background" id="popup">
+        <div class="popup-box">
+            <h3 id="selected-flower">Flower Name</h3>
+
+            <form>
+                <label>Your Name</label>
+                <input type="text" required>
+
+                <label>Phone</label>
+                <input type="tel" required>
+
+                <label>Address</label>
+                <textarea required></textarea>
+
+                <label>Quantity</label>
+                <input type="number" required>
+
+                <label>Delivery Time</label>
+                <select required>
+                    <option>Morning</option>
+                    <option>Afternoon</option>
+                    <option>Evening</option>
+                </select>
+
+                <button type="submit">Place Order</button>
+            </form>
+
+            <button onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <footer>
+    <p>© 2025 Bloomify | <a href="mailto:bloomify.help@gmail.com">Contact Us</a></p>
+</footer>
+</body>
+</html>

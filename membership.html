@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Membership - Bloomify</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="membership.css">
+</head>
+
+<body>
+
+    <input type="checkbox" id="loginToggle" class="popup-toggle">
+    <input type="checkbox" id="signupToggle" class="popup-toggle">
+    <input type="checkbox" id="profileMenuToggle" class="popup-toggle">
+
+    <div class="head">
+        <h1><a href="index.html" class="site-title">💮 Bloomify 💮</a></h1>
+        <p class="tagline">Fresh flowers delivered daily 🌸</p>
+
+        <div class="user-section">
+            <label for="loginToggle" class="auth-btn">Login</label>
+            <label for="signupToggle" class="auth-btn signup">Sign Up</label>
+
+            <div class="user-profile">
+                <label for="profileMenuToggle" class="profile-trigger">
+                    <div class="profile-pic">👤</div>
+                    <span class="user-name">Guest</span>
+                </label>
+                <div class="profile-dropdown">
+                    <a href="#">My Profile</a>
+                    <a href="#">My Orders</a>
+                    <a href="index.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav">
+        <nav>
+            <a href="membership.html" class="active">Be a Member</a>
+            <a href="single.html">Single Order</a>
+            <a href="help.html">Customer Care</a>
+        </nav>
+    </div>
+
+    <div class="membership-hero">
+        <h2>🌺 Become a Bloomify Member 🌺</h2>
+        <p>Get fresh flowers delivered regularly at amazing prices!</p>
+    </div>
+
+    <div class="membership-container">
+
+        <div class="plan-card">
+            <div class="plan-badge">Most Popular</div>
+            <div class="plan-icon">🌸</div>
+            <h3>Daily Delivery</h3>
+            <p class="plan-description">Perfect for temples, offices, or daily puja</p>
+
+            <div class="plan-price">
+                <span class="price">₹2,500</span>
+                <span class="duration">/month</span>
+            </div>
+
+            <ul class="plan-features">
+                <li>✓ Daily fresh flower delivery</li>
+                <li>✓ Choose your flowers</li>
+                <li>✓ Free delivery</li>
+                <li>✓ Skip or pause anytime</li>
+                <li>✓ 10% discount on all orders</li>
+            </ul>
+
+            <form>
+                <label>Select Flower Type</label>
+                <select required>
+                    <option value="">Choose flower</option>
+                    <option>Rose (₹250/kg)</option>
+                    <option>Marigold (₹100/kg)</option>
+                    <option>Jasmine (₹180/kg)</option>
+                    <option>Lily (₹200/kg)</option>
+                    <option>Lotus (₹40/piece)</option>
+                </select>
+
+                <label>Quantity (per day)</label>
+                <input type="number" min="0.5" step="0.5" placeholder="Enter quantity" required>
+
+                <label>Preferred Delivery Time</label>
+                <select required>
+                    <option value="">Select time</option>
+                    <option>6 AM - 8 AM</option>
+                    <option>8 AM - 10 AM</option>
+                    <option>4 PM - 6 PM</option>
+                </select>
+
+                <label>Your Name</label>
+                <input type="text" placeholder="Enter your name" required>
+
+                <label>Phone Number</label>
+                <input type="tel" placeholder="Enter phone number" required>
+
+                <label>Delivery Address</label>
+                <textarea rows="3" placeholder="Enter complete address" required></textarea>
+
+                <button class="subscribe-btn" type="button">Subscribe Now</button>
+            </form>
+        </div>
+
+        <div class="plan-card">
+            <div class="plan-icon">🌼</div>
+            <h3>Three Days a Week</h3>
+            <p class="plan-description">Ideal for weekly puja or special occasions</p>
+
+            <div class="plan-price">
+                <span class="price">₹1,200</span>
+                <span class="duration">/month</span>
+            </div>
+
+            <ul class="plan-features">
+                <li>✓ 3 deliveries per week</li>
+                <li>✓ Choose delivery days</li>
+                <li>✓ Mix & match flowers</li>
+                <li>✓ Free delivery</li>
+                <li>✓ 8% discount on all orders</li>
+            </ul>
+
+            <form>
+                <label>Select Flower Type</label>
+                <select required>
+                    <option value="">Choose flower</option>
+                    <option>Rose (₹250/kg)</option>
+                    <option>Marigold (₹100/kg)</option>
+                    <option>Jasmine (₹180/kg)</option>
+                    <option>Lily (₹200/kg)</option>
+                    <option>Lotus (₹40/piece)</option>
+                </select>
+
+                <label>Quantity (per delivery)</label>
+                <input type="number" min="0.5" step="0.5" placeholder="Enter quantity" required>
+
+                <label>Select 3 Delivery Days</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox"> Monday</label>
+                    <label><input type="checkbox"> Tuesday</label>
+                    <label><input type="checkbox"> Wednesday</label>
+                    <label><input type="checkbox"> Thursday</label>
+                    <label><input type="checkbox"> Friday</label>
+                    <label><input type="checkbox"> Saturday</label>
+                    <label><input type="checkbox"> Sunday</label>
+                </div>
+
+                <label>Preferred Delivery Time</label>
+                <select required>
+                    <option value="">Select time</option>
+                    <option>6 AM - 8 AM</option>
+                    <option>8 AM - 10 AM</option>
+                    <option>4 PM - 6 PM</option>
+                </select>
+
+                <label>Your Name</label>
+                <input type="text" placeholder="Enter your name" required>
+
+                <label>Phone Number</label>
+                <input type="tel" placeholder="Enter phone number" required>
+
+                <label>Delivery Address</label>
+                <textarea rows="3" placeholder="Enter complete address" required></textarea>
+
+                <button class="subscribe-btn" type="button">Subscribe Now</button>
+            </form>
+        </div>
+
+        <div class="plan-card">
+            <div class="plan-icon">🌷</div>
+            <h3>Once a Week</h3>
+            <p class="plan-description">Great for weekend celebrations</p>
+
+            <div class="plan-price">
+                <span class="price">₹500</span>
+                <span class="duration">/month</span>
+            </div>
+
+            <ul class="plan-features">
+                <li>✓ 4 deliveries per month</li>
+                <li>✓ Choose your preferred day</li>
+                <li>✓ Fresh premium flowers</li>
+                <li>✓ Free delivery</li>
+                <li>✓ 5% discount on all orders</li>
+            </ul>
+
+            <form>
+                <label>Select Flower Type</label>
+                <select required>
+                    <option value="">Choose flower</option>
+                    <option>Rose (₹250/kg)</option>
+                    <option>Marigold (₹100/kg)</option>
+                    <option>Jasmine (₹180/kg)</option>
+                    <option>Lily (₹200/kg)</option>
+                    <option>Lotus (₹40/piece)</option>
+                </select>
+
+                <label>Quantity (per delivery)</label>
+                <input type="number" min="0.5" step="0.5" placeholder="Enter quantity" required>
+
+                <label>Delivery Day</label>
+                <select required>
+                    <option value="">Select day</option>
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+                    <option>Sunday</option>
+                </select>
+
+                <label>Preferred Delivery Time</label>
+                <select required>
+                    <option value="">Select time</option>
+                    <option>6 AM - 8 AM</option>
+                    <option>8 AM - 10 AM</option>
+                    <option>4 PM - 6 PM</option>
+                </select>
+
+                <label>Your Name</label>
+                <input type="text" placeholder="Enter your name" required>
+
+                <label>Phone Number</label>
+                <input type="tel" placeholder="Enter phone number" required>
+
+                <label>Delivery Address</label>
+                <textarea rows="3" placeholder="Enter complete address" required></textarea>
+
+                <button class="subscribe-btn" type="button">Subscribe Now</button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="benefits-section">
+        <h2>Why Choose Bloomify Membership?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🚚</div>
+                <h3>Free Delivery</h3>
+                <p>Never worry about delivery charges</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🌟</div>
+                <h3>Premium Quality</h3>
+                <p>Freshest flowers, handpicked daily</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">⏰</div>
+                <h3>Flexible Schedule</h3>
+                <p>Pause, skip, or modify anytime</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Save up to 10% on all orders</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Popup -->
+    <div class="auth-popup login-popup">
+        <label for="loginToggle" class="popup-overlay"></label>
+        <div class="auth-box">
+            <label for="loginToggle" class="close-btn">&times;</label>
+            <div class="flower-animation">🌸</div>
+            <h2>Welcome Back!</h2>
+
+            <form>
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <input type="password" placeholder="Enter your password" required>
+
+                <button class="submit-btn" type="button">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Popup -->
+    <div class="auth-popup signup-popup">
+        <label for="signupToggle" class="popup-overlay"></label>
+        <div class="auth-box">
+            <label for="signupToggle" class="close-btn">&times;</label>
+            <div class="flower-animation">🌺</div>
+            <h2>Create Account</h2>
+
+            <form>
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter your full name" required>
+
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email" required>
+
+                <label>Phone Number</label>
+                <input type="tel" placeholder="Enter your phone number" required>
+
+                <label>Password</label>
+                <input type="password" placeholder="Create a password" required>
+
+                <label>Confirm Password</label>
+                <input type="password" placeholder="Confirm your password" required>
+
+                <button class="submit-btn" type="button">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Bloomify | <a href="mailto:bloomify.help@gmail.com">Contact Us</a></p>
+    </footer>
+
+</body>
+</html>

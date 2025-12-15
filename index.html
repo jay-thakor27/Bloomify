@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bloomify</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Hidden checkbox controls -->
+    <input type="checkbox" id="loginToggle" class="popup-toggle">
+    <input type="checkbox" id="signupToggle" class="popup-toggle">
+    <input type="checkbox" id="orderToggle" class="popup-toggle">
+    <input type="checkbox" id="profileMenuToggle" class="popup-toggle">
+
+    <div class="head">
+        <h1>
+            <a href="index.html" style="color: black; text-transform: uppercase;">💮 Bloomify 💮</a>
+        </h1>
+        <p style="color: #abfd00;">Fresh flowers delivered daily 🌸</p>
+
+        <div class="user-section">
+            <label for="loginToggle" class="auth-btn">Login</label>
+            <label for="signupToggle" class="auth-btn signup">Sign Up</label>
+        </div>
+    </div>
+
+    <div class="nav">
+        <nav>
+            <a href="membership.html">Be a Member</a>
+            <a href="single.html">Single Order</a>
+            <a href="help.html">Customer Care</a>
+        </nav>
+    </div>
+
+    <div class="menu">
+        <aside>
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="rose.html">Rose</a></li>
+                <li><a href="marigold.html">Marigold</a></li>
+                <li><a href="mixed.html">Mixed</a>
+                <li><a href="lotus.html">Lotus</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <div class="content">
+        <section id="product-list" class="product-grid">
+
+            <div class="product">
+                <img src="images/rose.jpeg" alt="Rose">
+                <h3>Rose</h3>
+                <p>₹250 / kg</p>
+                <label for="orderToggle" class="buy-btn" data-flower="Rose">Buy Now</label>
+            </div>
+
+            <div class="product">
+                <img src="images/lily.jpg" alt="Lily">
+                <h3>Lily</h3>
+                <p>₹200 / kg</p>
+                <label for="orderToggle" class="buy-btn" data-flower="Lily">Buy Now</label>
+            </div>
+
+            <div class="product">
+                <img src="images/marigold.webp" alt="Marigold">
+                <h3>Marigold</h3>
+                <p>₹100 / kg</p>
+                <label for="orderToggle" class="buy-btn" data-flower="Marigold">Buy Now</label>
+            </div>
+
+            <div class="product">
+                <img src="images/lotus.webp" alt="Lotus">
+                <h3>Lotus</h3>
+                <p>₹40 / piece</p>
+                <label for="orderToggle" class="buy-btn" data-flower="Lotus">Buy Now</label>
+            </div>
+
+            <div class="product">
+                <img src="images/jasmine.webp" alt="Jasmine">
+                <h3>Jasmine</h3>
+                <p>₹180 / kg</p>
+                <label for="orderToggle" class="buy-btn" data-flower="Jasmine">Buy Now</label>
+            </div>
+
+        </section>
+    </div>
+
+    <!-- Order Popup -->
+    <div class="order-popup">
+        <label for="orderToggle" class="popup-overlay"></label>
+        <div class="order-box">
+            <label for="orderToggle" class="close-btn">&times;</label>
+            <div class="flower-animation">💮</div>
+            <h2>Place Your Order</h2>
+            <form>
+                <label for="flowerName">Flower Name</label>
+                <input type="text" id="flowerName" value="Rose" readonly>
+
+                <label for="customerName">Your Name</label>
+                <input type="text" id="customerName" placeholder="Enter your name" required>
+
+                <label for="customerPhone">Phone Number</label>
+                <input type="tel" id="customerPhone" placeholder="Enter phone number" required>
+
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" min="1" placeholder="Enter quantity" required>
+
+                <div class="popup-buttons">
+                    <button type="submit" class="submit-btn">Submit Order</button>
+                    <label for="orderToggle" class="cancel-btn">Cancel</label>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Popup -->
+    <div class="auth-popup login-popup">
+        <label for="loginToggle" class="popup-overlay"></label>
+        <div class="auth-box">
+            <label for="loginToggle" class="close-btn">&times;</label>
+            <div class="flower-animation">🌸</div>
+            <h2>Welcome Back!</h2>
+            <form>
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+                <button type="submit" class="submit-btn">Login</button>
+                
+                <p class="switch-form">Don't have an account? 
+                    <label for="loginToggle" class="switch-link">
+                        <label for="signupToggle" class="link-text">Sign up here</label>
+                    </label>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Popup -->
+    <div class="auth-popup signup-popup">
+        <label for="signupToggle" class="popup-overlay"></label>
+        <div class="auth-box">
+            <label for="signupToggle" class="close-btn">&times;</label>
+            <div class="flower-animation">🌺</div>
+            <h2>Create Account</h2>
+            <form>
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" placeholder="Enter your full name" required>
+
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" placeholder="Enter your email" required>
+
+                <label for="signupPhone">Phone Number</label>
+                <input type="tel" id="signupPhone" placeholder="Enter your phone number" required>
+
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" placeholder="Create a password" required>
+
+                <label for="signupConfirmPassword">Confirm Password</label>
+                <input type="password" id="signupConfirmPassword" placeholder="Confirm your password" required>
+
+                <button type="submit" class="submit-btn">Sign Up</button>
+                
+                <p class="switch-form">Already have an account? 
+                    <label for="signupToggle" class="switch-link">
+                        <label for="loginToggle" class="link-text">Login here</label>
+                    </label>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <div class="benefits-section">
+        <h2>Why Choose Bloomify Membership?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🚚</div>
+                <h3>Free Delivery</h3>
+                <p>Never worry about delivery charges</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🌟</div>
+                <h3>Premium Quality</h3>
+                <p>Freshest flowers, handpicked daily</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">⏰</div>
+                <h3>Flexible Schedule</h3>
+                <p>Pause, skip, or modify anytime</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Save up to 10% on all orders</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Bloomify | <a href="mailto:bloomify.help@gmail.com">Contact Us</a></p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,495 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #fff8f8;
+}
+
+/* Hide checkbox controls */
+.popup-toggle {
+    display: none;
+}
+
+.head {
+    background-color: #f4a0a0;
+    text-align: center;
+    padding: 1rem;
+    position: relative;
+}
+
+.head p {
+    font-size: 1rem;
+    color: #333;
+}
+
+/* User Section Styles */
+.user-section {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth-btn {
+    background-color: #fff;
+    color: #d6336c;
+    border: 2px solid #d6336c;
+    padding: 8px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.auth-btn:hover {
+    background-color: #d6336c;
+    color: #fff;
+}
+
+.auth-btn.signup {
+    background-color: #d6336c;
+    color: #fff;
+}
+
+.auth-btn.signup:hover {
+    background-color: #b3005e;
+}
+
+/* User Profile */
+.user-profile {
+    display: none;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 8px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.profile-trigger:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.profile-pic {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff85b3, #ff4f81);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+/* Profile Dropdown */
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 180px;
+    overflow: hidden;
+    z-index: 100;
+}
+
+#profileMenuToggle:checked ~ .head .user-profile .profile-dropdown {
+    display: block;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.2s ease;
+    font-size: 14px;
+}
+
+.profile-dropdown a:hover {
+    background: #ffecf0;
+    color: #d6336c;
+}
+
+/* Popup Overlay & Box Base Styles */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+}
+
+.order-popup,
+.auth-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    animation: fadeInBg 0.3s ease-in-out;
+}
+
+/* Show popups when checkboxes are checked */
+#orderToggle:checked ~ .order-popup {
+    display: flex;
+}
+
+#loginToggle:checked ~ .login-popup {
+    display: flex;
+}
+
+#signupToggle:checked ~ .signup-popup {
+    display: flex;
+}
+
+.order-box,
+.auth-box {
+    background: #fff;
+    padding: 35px 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+    animation: bloom 0.5s ease;
+    z-index: 2001;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #d6336c;
+}
+
+.flower-animation {
+    font-size: 40px;
+    margin-bottom: 10px;
+    animation: spinFlower 3s linear infinite;
+}
+
+.order-box h2,
+.auth-box h2 {
+    color: #d6336c;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.order-box label,
+.auth-box label {
+    display: block;
+    text-align: left;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.order-box input,
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.order-box input:focus,
+.auth-box input:focus {
+    border-color: #ff66b2;
+    box-shadow: 0 0 5px #ff99cc;
+}
+
+.popup-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.submit-btn, 
+.cancel-btn {
+    flex: 1;
+    padding: 10px 0;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+}
+
+.submit-btn {
+    background: linear-gradient(45deg, #ff85b3, #ff4f81);
+    color: white;
+}
+
+.cancel-btn {
+    background: #999;
+    color: white;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(45deg, #ff4f81, #ff85b3);
+}
+
+.cancel-btn:hover {
+    background: #666;
+}
+
+.switch-form {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.switch-link {
+    display: inline;
+    cursor: pointer;
+}
+
+.link-text {
+    color: #d6336c;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.link-text:hover {
+    text-decoration: underline;
+}
+
+.nav nav {
+    background: #ffccd5;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 10px;
+}
+
+.nav a {
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav a:hover {
+    color: #b3005e;
+}
+
+.menu {
+    float: left;
+    width: 20%;
+    background: #ffe6eb;
+    padding: 1rem;
+    min-height: 100vh;
+}
+
+.menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+.menu li {
+    margin: 10px 0;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #333;
+}
+
+.menu a:hover {
+    color: #d6336c;
+}
+
+.content {
+    margin-left: 22%;
+    padding: 1rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    text-align: center;
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.product:hover {
+    transform: scale(1.03);
+}
+
+.product img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.buy-btn {
+    background-color: #ff4d6d;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 8px;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.buy-btn:hover {
+    background-color: #d6336c;
+}
+
+footer {
+    text-align: center;
+    background: #f4a0a0;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+/* Animations */
+@keyframes bloom {
+    0% {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInBg {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes spinFlower {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .menu {
+        width: 100%;
+        float: none;
+        min-height: auto;
+    }
+    .content {
+        margin-left: 0;
+    }
+    .user-section {
+        position: static;
+        justify-content: center;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .order-box,
+    .auth-box {
+        width: 95%;
+        padding: 25px 15px;
+    }
+    .flower-animation {
+        font-size: 30px;
+    }
+}
+/* Benefits Section */
+.benefits-section {
+    background: white;
+    padding: 3rem 1rem;
+    margin-top: 3rem;
+}
+
+.benefits-section h2 {
+    text-align: center;
+    color: #d6336c;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.benefits-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.benefit-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.benefit-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.benefit-card h3 {
+    color: #d6336c;
+    margin-bottom: 0.5rem;
+}
+
+.benefit-card p {
+    color: #666;
+}

@@ -1,0 +1,248 @@
+/* GLOBAL */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #fff8f8;
+}
+
+/* HEADER */
+header {
+    background: #ff4d6d;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* NAV BAR */
+nav {
+    background: #ffccd5;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 10px;
+    position: sticky;
+    top: 55px;
+    z-index: 99;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #b3005e;
+}
+
+/* TITLE */
+h2 {
+    text-align: center;
+    margin-top: 20px;
+    color: #ff4d6d;
+}
+
+/* GRID */
+.grid {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* PRODUCT CARD */
+.card {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.price {
+    color: #ff4d6d;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+/* BUY BUTTON */
+.buy-btn {
+    background-color: #ff4d6d;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.buy-btn:hover {
+    background-color: #d6336c;
+}
+
+/* POPUP BACKGROUND */
+.popup-background {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+/* POPUP BOX */
+.popup-box {
+    background: #ffffff;
+    padding: 25px;
+    width: 90%;
+    max-width: 380px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+    animation: popup 0.4s ease;
+}
+
+@keyframes popup {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.popup-box h3 {
+    color: #ff4d6d;
+    margin-top: 0;
+}
+
+/* FORM */
+.popup-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.popup-box input,
+.popup-box textarea,
+.popup-box select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.popup-box input:focus,
+.popup-box textarea:focus,
+.popup-box select:focus {
+    border-color: #ff66b2;
+    box-shadow: 0 0 6px #ff99cc;
+}
+
+/* POPUP BUTTONS */
+.popup-box button[type="submit"] {
+    background: linear-gradient(45deg, #ff85b3, #ff4f81);
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.popup-box button[type="submit"]:hover {
+    background: linear-gradient(45deg, #ff4f81, #ff85b3);
+}
+
+.popup-box button:last-child {
+    margin-top: 10px;
+    background: #999;
+    border: none;
+    padding: 10px;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.popup-box button:last-child:hover {
+    background: #666;
+}
+
+/* RESPONSIVE FIXES */
+@media (max-width: 600px) {
+    header {
+        font-size: 1.2rem;
+    }
+
+    .popup-box {
+        padding: 15px;
+        width: 95%;
+    }
+}
+/* Benefits Section */
+.benefits-section {
+    background: white;
+    padding: 3rem 1rem;
+    margin-top: 3rem;
+}
+
+.benefits-section h2 {
+    text-align: center;
+    color: #d6336c;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.benefits-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.benefit-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.benefit-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.benefit-card h3 {
+    color: #d6336c;
+    margin-bottom: 0.5rem;
+}
+
+.benefit-card p {
+    color: #666;
+}
+
+footer {
+    text-align: center;
+    background: #f4a0a0;
+    padding: 1rem;
+    margin-top: 2rem;
+}

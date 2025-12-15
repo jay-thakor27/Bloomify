@@ -1,0 +1,1185 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #fff8f8;
+}
+
+/* Hide checkbox controls */
+.popup-toggle {
+    display: none;
+}
+
+.head {
+    background-color: #f4a0a0;
+    text-align: center;
+    padding: 1rem;
+    position: relative;
+}
+
+.head p {
+    font-size: 1rem;
+    color: #333;
+}
+
+/* User Section Styles */
+.user-section {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth-btn {
+    background-color: #fff;
+    color: #d6336c;
+    border: 2px solid #d6336c;
+    padding: 8px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.auth-btn:hover {
+    background-color: #d6336c;
+    color: #fff;
+}
+
+.auth-btn.signup {
+    background-color: #d6336c;
+    color: #fff;
+}
+
+.auth-btn.signup:hover {
+    background-color: #b3005e;
+}
+
+/* User Profile */
+.user-profile {
+    display: none;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 8px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.profile-trigger:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.profile-pic {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff85b3, #ff4f81);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+/* Profile Dropdown */
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 180px;
+    overflow: hidden;
+    z-index: 100;
+}
+
+#profileMenuToggle:checked ~ .head .user-profile .profile-dropdown {
+    display: block;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.2s ease;
+    font-size: 14px;
+}
+
+.profile-dropdown a:hover {
+    background: #ffecf0;
+    color: #d6336c;
+}
+
+.nav nav {
+    background: #ffccd5;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 10px;
+}
+
+.nav a {
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #ff99b3;
+    color: white;
+}
+
+/* Membership Hero Section */
+.membership-hero {
+    background: linear-gradient(135deg, #ff85b3, #ff4f81);
+    color: white;
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.membership-hero h2 {
+    font-size: 2.5rem;
+    margin: 0 0 1rem 0;
+}
+
+.membership-hero p {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+/* Membership Plans Container */
+.membership-container {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+/* Plan Card */
+.plan-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.plan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.3);
+}
+
+.plan-badge {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: linear-gradient(135deg, #ff4d6d, #ff85b3);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.plan-icon {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.plan-card h3 {
+    color: #d6336c;
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.plan-description {
+    text-align: center;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.plan-price {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.price {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #d6336c;
+}
+
+.duration {
+    color: #666;
+    font-size: 1rem;
+}
+
+.plan-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+}
+
+.plan-features li {
+    padding: 8px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Form Styles */
+.plan-card label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.plan-card input,
+.plan-card select,
+.plan-card textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.plan-card input:focus,
+.plan-card select:focus,
+.plan-card textarea:focus {
+    outline: none;
+    border-color: #ff66b2;
+    box-shadow: 0 0 5px #ff99cc;
+}
+
+.checkbox-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.checkbox-label:hover {
+    background: #fff0f5;
+    border-color: #ff99b3;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+.subscribe-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #ff85b3, #ff4f81);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.subscribe-btn:hover {
+    background: linear-gradient(135deg, #ff4f81, #ff85b3);
+    transform: scale(1.02);
+}
+
+/* Benefits Section */
+.benefits-section {
+    background: white;
+    padding: 3rem 1rem;
+    margin-top: 3rem;
+}
+
+.benefits-section h2 {
+    text-align: center;
+    color: #d6336c;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.benefits-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.benefit-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.benefit-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.benefit-card h3 {
+    color: #d6336c;
+    margin-bottom: 0.5rem;
+}
+
+.benefit-card p {
+    color: #666;
+}
+
+/* Auth Popup Styles */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+}
+
+.auth-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    animation: fadeInBg 0.3s ease-in-out;
+}
+
+#loginToggle:checked ~ .login-popup {
+    display: flex;
+}
+
+#signupToggle:checked ~ .signup-popup {
+    display: flex;
+}
+
+.auth-box {
+    background: #fff;
+    padding: 35px 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+    animation: bloom 0.5s ease;
+    z-index: 2001;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #d6336c;
+}
+
+.flower-animation {
+    font-size: 40px;
+    margin-bottom: 10px;
+    animation: spinFlower 3s linear infinite;
+}
+
+.auth-box h2 {
+    color: #d6336c;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.auth-box label {
+    display: block;
+    text-align: left;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.auth-box input:focus {
+    border-color: #ff66b2;
+    box-shadow: 0 0 5px #ff99cc;
+}
+
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(45deg, #ff85b3, #ff4f81);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(45deg, #ff4f81, #ff85b3);
+}
+
+.switch-form {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.switch-link {
+    display: inline;
+    cursor: pointer;
+}
+
+.link-text {
+    color: #d6336c;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.link-text:hover {
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    background: #f4a0a0;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+footer a {
+    color: #333;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #d6336c;
+}
+
+/* Animations */
+@keyframes bloom {
+    0% {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInBg {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes spinFlower {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .membership-hero h2 {
+        font-size: 1.8rem;
+    }
+    
+    .membership-container {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+    }
+    
+    .user-section {
+        position: static;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    
+    .checkbox-group {
+        grid-template-columns: 1fr;
+    }
+    
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-box {
+        width: 95%;
+        padding: 25px 15px;
+    }
+    
+    .flower-animation {
+        font-size: 30px;
+    }
+}body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #fff8f8;
+}
+
+/* Hide checkbox controls */
+.popup-toggle {
+    display: none;
+}
+
+.head {
+    background-color: #f4a0a0;
+    text-align: center;
+    padding: 1rem;
+    position: relative;
+}
+
+.head p {
+    font-size: 1rem;
+    color: #333;
+}
+
+/* User Section Styles */
+.user-section {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth-btn {
+    background-color: #fff;
+    color: #d6336c;
+    border: 2px solid #d6336c;
+    padding: 8px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.auth-btn:hover {
+    background-color: #d6336c;
+    color: #fff;
+}
+
+.auth-btn.signup {
+    background-color: #d6336c;
+    color: #fff;
+}
+
+.auth-btn.signup:hover {
+    background-color: #b3005e;
+}
+
+/* User Profile */
+.user-profile {
+    display: none;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 8px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.profile-trigger:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.profile-pic {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff85b3, #ff4f81);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+/* Profile Dropdown */
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 180px;
+    overflow: hidden;
+    z-index: 100;
+}
+
+#profileMenuToggle:checked ~ .head .user-profile .profile-dropdown {
+    display: block;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.2s ease;
+    font-size: 14px;
+}
+
+.profile-dropdown a:hover {
+    background: #ffecf0;
+    color: #d6336c;
+}
+
+.nav nav {
+    background: #ffccd5;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 10px;
+}
+
+.nav a {
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #ff99b3;
+    color: white;
+}
+
+/* Membership Hero Section */
+.membership-hero {
+    background: linear-gradient(135deg, #ff85b3, #ff4f81);
+    color: white;
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.membership-hero h2 {
+    font-size: 2.5rem;
+    margin: 0 0 1rem 0;
+}
+
+.membership-hero p {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+/* Membership Plans Container */
+.membership-container {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+/* Plan Card */
+.plan-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.plan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.3);
+}
+
+.plan-badge {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: linear-gradient(135deg, #ff4d6d, #ff85b3);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.plan-icon {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.plan-card h3 {
+    color: #d6336c;
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.plan-description {
+    text-align: center;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.plan-price {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.price {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #d6336c;
+}
+
+.duration {
+    color: #666;
+    font-size: 1rem;
+}
+
+.plan-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+}
+
+.plan-features li {
+    padding: 8px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Form Styles */
+.plan-card label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.plan-card input,
+.plan-card select,
+.plan-card textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.plan-card input:focus,
+.plan-card select:focus,
+.plan-card textarea:focus {
+    outline: none;
+    border-color: #ff66b2;
+    box-shadow: 0 0 5px #ff99cc;
+}
+
+.checkbox-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.checkbox-label:hover {
+    background: #fff0f5;
+    border-color: #ff99b3;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+.subscribe-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #ff85b3, #ff4f81);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.subscribe-btn:hover {
+    background: linear-gradient(135deg, #ff4f81, #ff85b3);
+    transform: scale(1.02);
+}
+
+/* Benefits Section */
+.benefits-section {
+    background: white;
+    padding: 3rem 1rem;
+    margin-top: 3rem;
+}
+
+.benefits-section h2 {
+    text-align: center;
+    color: #d6336c;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.benefits-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.benefit-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.benefit-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.benefit-card h3 {
+    color: #d6336c;
+    margin-bottom: 0.5rem;
+}
+
+.benefit-card p {
+    color: #666;
+}
+
+/* Auth Popup Styles */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+}
+
+.auth-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    animation: fadeInBg 0.3s ease-in-out;
+}
+
+#loginToggle:checked ~ .login-popup {
+    display: flex;
+}
+
+#signupToggle:checked ~ .signup-popup {
+    display: flex;
+}
+
+.auth-box {
+    background: #fff;
+    padding: 35px 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+    animation: bloom 0.5s ease;
+    z-index: 2001;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #d6336c;
+}
+
+.flower-animation {
+    font-size: 40px;
+    margin-bottom: 10px;
+    animation: spinFlower 3s linear infinite;
+}
+
+.auth-box h2 {
+    color: #d6336c;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.auth-box label {
+    display: block;
+    text-align: left;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.auth-box input:focus {
+    border-color: #ff66b2;
+    box-shadow: 0 0 5px #ff99cc;
+}
+
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(45deg, #ff85b3, #ff4f81);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(45deg, #ff4f81, #ff85b3);
+}
+
+.switch-form {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.switch-link {
+    display: inline;
+    cursor: pointer;
+}
+
+.link-text {
+    color: #d6336c;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.link-text:hover {
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    background: #f4a0a0;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+footer a {
+    color: #333;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #d6336c;
+}
+
+/* Animations */
+@keyframes bloom {
+    0% {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInBg {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes spinFlower {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .membership-hero h2 {
+        font-size: 1.8rem;
+    }
+    
+    .membership-container {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+    }
+    
+    .user-section {
+        position: static;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    
+    .checkbox-group {
+        grid-template-columns: 1fr;
+    }
+    
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-box {
+        width: 95%;
+        padding: 25px 15px;
+    }
+    
+    .flower-animation {
+        font-size: 30px;
+    }
+}
